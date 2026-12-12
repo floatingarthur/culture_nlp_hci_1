@@ -1,0 +1,55 @@
+{
+  "type": "object",
+  "properties": {
+    "predictions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "i": {
+            "type": "integer"
+          },
+          "s": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 5
+            }
+          },
+          "e": {
+            "type": "string",
+            "enum": [
+              "있음",
+              "없음",
+              "판단 불가"
+            ]
+          },
+          "a": {
+            "type": "string",
+            "enum": [
+              "긍정",
+              "부정",
+              "조건부 수용",
+              "중립",
+              "해당 없음",
+              "혼재",
+              "확인 불가"
+            ]
+          }
+        },
+        "required": [
+          "i",
+          "s",
+          "e",
+          "a"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "predictions"
+  ],
+  "additionalProperties": false
+}

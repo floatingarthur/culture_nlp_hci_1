@@ -1,0 +1,7 @@
+ctranslate2==4.8.2
+huggingface-hub<1
+lingua-language-detector==2.2.0
+regex
+sentencepiece==0.2.2
+tqdm==4.70.1
+transformers==4.57.6

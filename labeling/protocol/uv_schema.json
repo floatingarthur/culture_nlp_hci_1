@@ -1,0 +1,43 @@
+{
+  "type": "object",
+  "properties": {
+    "predictions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "row_id": {
+            "type": "string"
+          },
+          "ai_evaluation": {
+            "type": "string",
+            "enum": [
+              "있음",
+              "없음",
+              "판단 불가"
+            ]
+          },
+          "ai_stance": {
+            "type": "string",
+            "enum": [
+              "긍정",
+              "부정",
+              "중립 및 혼재",
+              "해당 없음"
+            ]
+          }
+        },
+        "required": [
+          "row_id",
+          "ai_evaluation",
+          "ai_stance"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "predictions"
+  ],
+  "additionalProperties": false
+}
