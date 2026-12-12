@@ -6,7 +6,9 @@
 
 - 수집 원본 `261119_002220_comments_raw.csv`는 전체 81,664행, 20열이다. 작성자 표시명, 채널 ID 및 원문이 포함된다.
 - Drive 통합자료의 `261119_002220_comments_raw(1).csv`는 같은 81,664개의 ID를 담은 6열 자료다. 1,250개 최종 표본만 원문이 들어 있다. 전체 재번역에는 로컬 수집 원본이 필요하다.
-- 번역본 `261119_002220_comments_translated_ko.csv`는 수집 원본과 댓글 ID가 일치한다. 원본과 번역본을 공개 저장소에 포함하지 않았다. [YouTube API 서비스 개발자 정책](https://developers.google.com/youtube/terms/developer-policies)
+- 번역본 `261119_002220_comments_translated_ko.csv`는 수집 원본과 댓글 ID가 일치한다. 내부 수집 원본과 번역본은 기존 라벨을 ID로 결합할 때 사용한다.
+
+공개용 [댓글 CSV](public/261119_comments_raw_public.csv)는 81,664개의 전체 행, 영상 ID·제목, 댓글 유형, 좋아요 및 답글 수를 보존한다. 작성자 표시명과 채널 ID 열은 제거했고 댓글·답글 ID는 일관된 공개용 ID로 대체했다. 게시·수집 시각은 날짜 단위다. 본문 6,877개 행에서 링크, 사용자 멘션, 연락처 및 식별자 패턴을 마스킹했다. 나머지 본문은 수집 시 저장된 번역 전 원문이다. 이 사본의 공개용 ID는 내부 인간·LLM 라벨을 조인하는 데 사용할 수 없다. [YouTube API 서비스 개발자 정책](https://developers.google.com/youtube/terms/developer-policies)
 
 ## 실행 입력
 
