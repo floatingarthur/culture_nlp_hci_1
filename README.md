@@ -26,6 +26,8 @@ python analysis/run.py --input runs/fixture/data/input_1250.csv --gold runs/fixt
 
 ## 2. 수집 및 번역
 
+수집 댓글 81,664건의 공개용 CSV를 제공한다. 원문은 번역 전 상태이며 본문의 연락처·링크 등은 마스킹했다. 댓글과 부모 댓글 ID는 연결 관계가 유지되도록 공개용 값으로 바꿨다. 원본 식별자가 포함된 내부 스냅샷, 모델 예측 및 API 키는 로컬 입력으로 관리한다. [공개 댓글 데이터 안내](data/README.md)
+
 수집기는 YouTube Data API v3의 `videos.list`, `commentThreads.list`, `comments.list`를 사용한다. 최상위 댓글의 다음 페이지와 누락된 답글 페이지를 순회하고, 댓글 ID로 중복을 제거한다. 영상별 체크포인트로 완료한 영상을 재요청하지 않고 이어서 수집할 수 있다.
 
 팀이 접근할 수 있는 선정 목록을 `data/local/selected_videos.csv`에 배치한다. 매니페스트 열은 `source_sheet,content_category,candidate_title,video_id,video_url`이며 분야별 5개씩 25개 영상이 필요하다. YouTube API 키는 현재 셸의 `YOUTUBE_API_KEY`로 설정하거나 로컬 `--env-file`로 전달한다.
@@ -58,11 +60,3 @@ python labeling/run_labeling.py --mode final --inputs runs/fixture/data/top50_se
 ```
 
 수용 5차원은 Random Few-shot 예시 30개와 seed 42를 사용한다. 논문의 500개 점수는 과거 전체 코퍼스 라벨링에서 추출했다. 위 명령은 500개만 다시 배치하는 경로다. AI 활용 평가 여부와 태도의 후속 Balanced Few-shot 단계, OOF 검증 및 실제 CLI 실행 설정은 [라벨링 안내](labeling/README.md)에 기록했다.
-
-## 4. 결과 재현 범위
-
-- **RQ1·RQ2**는 확정 수용 5차원 데이터로 독립 분석표를 로컬 재생성했다. 보관된 분야별 25개 집계와 일치한다.
-- **RQ3·RQ4**는 로컬 CSV를 입력받아 분야별 U/V 분포, 키워드, 방향별 관계, 민감도를 계산한다. Drive 제공 파일에서는 2026-11-27 예비 입력의 집계가 재현된다. 논문에서 사용한 2026-11-29 최종 입력과의 차이는 [데이터 안내](data/README.md)에 기록했다.
-- **별도 OOF**는 수용 차원과 U/V를 구분한다. U/V는 다운로드한 과거 120배치 결과를 합쳐 3개 조건에서 각각 750건을 검증했다. 수용 5차원 집계와 U/V 실행 방법은 [검증 안내](validation/README.md)를 참고한다.
-
-수집 댓글 81,664건의 공개용 CSV를 제공한다. 원문은 번역 전 상태이며 본문의 연락처·링크 등은 마스킹했다. 댓글과 부모 댓글 ID는 연결 관계가 유지되도록 공개용 값으로 바꿨다. 원본 식별자가 포함된 내부 스냅샷, 모델 예측 및 API 키는 로컬 입력으로 관리한다. [공개 댓글 데이터 안내](data/README.md)
